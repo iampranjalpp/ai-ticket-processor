@@ -1,0 +1,12 @@
+[
+  {"id": 101, "customer": "Aarav", "issue": "Cannot log into dashboard", "status": "open", "priority": "High"},
+  {"id": 102, "customer": "Meera", "issue": "Billing invoice missing for October", "status": "closed", "priority": "Medium"},
+  {"id": 103, "customer": "Rohan", "issue": "API key returning 401 error", "status": "open", "priority": "High"},
+  {"id": 104, "customer": "Priya", "issue": "How to export report to CSV", "status": "closed", "priority": "Low"},
+  {"id": 105, "customer": "Vikram", "issue": "App crashes on file upload", "status": "open", "priority": "High"},
+  {"id": 106, "customer": "Ananya", "issue": "Password reset email not received", "status": "open", "priority": "Medium"},
+  {"id": 107, "customer": "Kabir", "issue": "Update company GST number", "status": "closed", "priority": "Low"},
+  {"id": 108, "customer": "Sneha", "issue": "Slow loading on analytics page", "status": "open", "priority": "Medium"},
+  {"id": 109, "customer": "Dev", "issue": "Duplicate charge on credit card", "status": "open", "priority": "High"},
+  {"id": 110, "customer": "Neha", "issue": "Add a new team member seat", "status": "closed", "priority": "Low"}
+]

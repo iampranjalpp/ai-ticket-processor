@@ -1,0 +1,68 @@
+# to load tickets from the Json file
+import json
+import os
+from google import genai
+
+
+def load_tickets(filename="tickets.json"):
+  try:
+    with open(filename, "r", encoding="utf-8") as file:
+      tickets = json.load(file)
+      return tickets
+  except FileNotFoundError:
+    print(f"Error: The file '{filename}' was not found.")
+    return None
+  except json.JSONDecodeError:
+    print(f"Error: The file '{filename}' is not a valid JSON file.")
+    return None
+
+
+def summary_tickets(tickets):
+  client = genai.Client()
+  lines = []
+
+  for i, ticket in enumerate(tickets, start=1):
+    ticket_id = ticket.get("id", f"ticket_{i}")
+    try:
+      response = client.models.generate_content(
+          model="gemini-3.5-flash-lite",
+          contents=(
+              "Summarize the following ticket in one line:\n"
+              f"{json.dumps(ticket, indent=2)}"
+          ),
+      )
+      summary = (response.text or "No summary available").strip()
+      line = f"Ticket {ticket_id}: {summary}"
+      print(line)
+      lines.append(line)
+    except Exception as e:
+      error_line = f"Ticket {ticket_id}: Error summarizing ticket: {e}"
+      print(error_line)
+      lines.append(error_line)
+
+  return lines
+
+
+def main():
+  if not os.getenv("GEMINI_API_KEY"):
+    print("Error: GEMINI_API_KEY environment variable is not set.")
+    return
+
+  tickets = load_tickets()
+
+  if tickets is None:
+    print("No tickets to summarize.")
+    return
+
+  report_lines = summary_tickets(tickets)
+
+  try:
+    with open("summary_report.txt", "w", encoding="utf-8") as out:
+      out.write("\n".join(report_lines) + "\n")
+    print("Summary report written to 'summary_report.txt'.")
+  except OSError as e:
+    print(f"Error writing summary report: {e}")
+
+
+if __name__ == "__main__":
+  main()

@@ -1,0 +1,17 @@
+# Secrets & environment
+.env
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local logs & generated reports
+*.log
+summary_report.txt
+
+# OS / Editor
+.DS_Store
